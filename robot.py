@@ -5,8 +5,9 @@
 """
 import wpilib
 from commands2 import TimedCommandRobot, Command
+from joystickcontrol import JoyStickControl
+import setledgreen
 from leds_subsystem import LEDSubsystem
-import joystickcontrol
 from drivetrain_subsystem import DriveTrain
 from manual_drive_command import TeleOpDriveCommmand
 from driveshortdistance_command import DriveShortDistance
@@ -20,12 +21,11 @@ class MyRobot(TimedCommandRobot):
 
     def robotInit(self):
         """Robot initialization function"""
-
         # Keep a reference to an Xbox Controller for teleop control
         self.joystick = wpilib.XboxController(0)
         self.drivetrain = DriveTrain()
-        self.led = LEDSubsystem()
-        self.led.setDefaultCommand(joystickcontrol.JoyStickControl(self.led, self.joystick))
+        self.leds_subsystem = LEDSubsystem()
+        self.leds_subsystem.setDefaultCommand(JoyStickControl(self.leds_subsystem, self.joystick) )
         self.drivetrain.setDefaultCommand(TeleOpDriveCommmand(self.drivetrain, self.joystick))
 
     def autonomousInit(self) -> None:
